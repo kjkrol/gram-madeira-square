@@ -101,7 +101,7 @@ func (a *arena) makePlugins(w *world.Plugin) {
 	a.world = w
 	a.motion = motion.NewPlugin(a.world)
 	a.collision = collision.NewPlugin(a.world, a.motion)
-	a.light = light.NewPlugin(a.world, light.Config{LampShadows: 2})
+	a.light = light.NewPlugin(a.world, light.Config{LampShadows: true})
 	grid := grid.DefaultGrids{}.Square(GridWidth, GridHeight, CellSize)
 	a.board = board.NewPlugin(grid, &cell.SingleOccupancy{}, a.world).
 		WithMotion(a.motion, cell.DefaultHiking).

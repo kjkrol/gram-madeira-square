@@ -5,8 +5,8 @@ go 1.27.1
 require (
 	github.com/kjkrol/aabbworld v1.21.2
 	github.com/kjkrol/ceremony v0.3.3
-	github.com/kjkrol/goke/v3 v3.6.1
-	github.com/kjkrol/gram v0.27.0
+	github.com/kjkrol/goke/v3 v3.7.0
+	github.com/kjkrol/gram v0.31.0
 	golang.org/x/image v0.46.0
 )
 
