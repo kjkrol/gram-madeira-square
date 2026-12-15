@@ -217,7 +217,7 @@ func (a *arena) makePlugins(w *world.Plugin) {
 	a.motion = motion.NewPlugin(a.world)
 	grid := grid.DefaultGrids{}.Square(GridWidth, GridHeight, CellSize)
 	a.collision = collision.NewPlugin(a.world, a.motion)
-	a.light = light.NewPlugin(a.world, light.Config{LampShadows: 2})
+	a.light = light.NewPlugin(a.world, light.Config{LampShadows: true})
 	a.board = board.NewPlugin(grid, &cell.SingleOccupancy{}, a.world).
 		WithMotion(a.motion, madeira{cell.DefaultHiking}).
 		WithCollision(a.collision).
@@ -282,7 +282,7 @@ func (a *arena) makePlugins(w *world.Plugin) {
 		HeightUnit:  1,
 		Cage:        a.topography.Read(0),
 		Walls:       a.buildings.Read(0),
-		Levers:      []cameras.Lever{a.world.Bodies(), a.light.Write(), a.atmosphere.Write()},
+		Levers:      []cameras.Lever{a.world.Detail(), a.light.Write(), a.atmosphere.Write()},
 		Tactical:    cameras.Knobs{Strategy: cameras.InLayers, Layers: true},
 		Riding:      cameras.Knobs{Strategy: cameras.InLayers, Layers: true},
 		Arm:         cameras.Arm{Pitch: 20, Distance: 3, Aim: 1, Tilts: true, Zooms: true},
