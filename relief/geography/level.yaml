@@ -17,4 +17,4 @@ features: features.geojson
 roads:
   road:
     lanes: 2
-    lane: 10.9375
+    lane: 15
