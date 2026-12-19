@@ -29,11 +29,14 @@ type stand struct {
 // what grows on Madeira by the land cover: the laurisilva of the north, its trees by the height
 // of the ground; the woods of the south, eucalyptus and acacia brought in, the chestnut and the
 // pine above them; the pinewoods; the heath of the heights, thin; the terraces, bananas by the
-// sea and vines above them.
+// sea and vines above them. The woods are massed: a tree within one stands as no entity but
+// close up, drawn by the forest.
 var stands = []stand{
 	{role: LaurisilvaRole, stand: forest.Stand{
-		Cells:  growing(LaurisilvaCell),
-		Jitter: 0.25,
+		Cells:   growing(LaurisilvaCell),
+		Density: density(forest.DefaultDensity),
+		Jitter:  0.25,
+		Massed:  true,
 		Mix: []forest.Share{
 			{Tree: BarbusanoKind, Weight: 2, To: scale.Units(500)},
 			{Tree: LaurelKind, Weight: 3, From: scale.Units(300), To: scale.Units(1200)},
@@ -44,8 +47,10 @@ var stands = []stand{
 		},
 	}},
 	{role: WoodlandRole, stand: forest.Stand{
-		Cells:  growing(WoodlandCell),
-		Jitter: 0.25,
+		Cells:   growing(WoodlandCell),
+		Density: density(forest.DefaultDensity),
+		Jitter:  0.25,
+		Massed:  true,
 		Mix: []forest.Share{
 			{Tree: EucalyptusKind, Weight: 3, To: scale.Units(900)},
 			{Tree: AcaciaKind, Weight: 2, From: scale.Units(200), To: scale.Units(900)},
@@ -55,8 +60,10 @@ var stands = []stand{
 		},
 	}},
 	{role: PinewoodRole, stand: forest.Stand{
-		Cells:  growing(PinewoodCell),
-		Jitter: 0.25,
+		Cells:   growing(PinewoodCell),
+		Density: density(forest.DefaultDensity),
+		Jitter:  0.25,
+		Massed:  true,
 		Mix: []forest.Share{
 			{Tree: PineKind, Weight: 4},
 			{Tree: CedarKind, From: scale.Units(1200)},
@@ -64,7 +71,7 @@ var stands = []stand{
 	}},
 	{role: HeathRole, stand: forest.Stand{
 		Cells:   growing(HeathCell),
-		Density: 0.5,
+		Density: density(0.5),
 		Jitter:  0.4,
 		Mix: []forest.Share{
 			{Tree: HeatherKind, Weight: 6},
@@ -73,7 +80,7 @@ var stands = []stand{
 	}},
 	{role: FarmlandRole, stand: forest.Stand{
 		Cells:   growing(FarmlandCell),
-		Density: 0.75,
+		Density: density(0.75),
 		Jitter:  0.1,
 		Mix: []forest.Share{
 			{Tree: BananaKind, To: scale.Units(250)},
@@ -81,6 +88,16 @@ var stands = []stand{
 			{Tree: ChestnutKind, From: scale.Units(700)},
 		},
 	}},
+}
+
+// the figures' scale the stands' densities are told at: a cell is planted as many times over as
+// the figures are drawn smaller than that, their crowns covering the ground alike
+const plantedAt = 15
+
+// density is the trees a cell of a stand planting so many at figures plantedAt times life
+func density(at float32) float32 {
+	r := plantedAt / scale.Figures
+	return at * r * r
 }
 
 // growing is a kind of cells and its snowy twin
@@ -93,6 +110,7 @@ func (growth) Rules(p *forest.Plugin) {
 }
 
 func (growth) Define(p *forest.Plugin) {
+	trees := trees()
 	for _, name := range slices.Sorted(maps.Keys(trees)) {
 		p.Types().Define(name, trees[name])
 	}

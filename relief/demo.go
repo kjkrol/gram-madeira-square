@@ -3,7 +3,10 @@ package main
 import (
 	"embed"
 	"flag"
+	"fmt"
 	"log"
+	"math"
+	"math/bits"
 	"os"
 	"path/filepath"
 	"time"
@@ -66,31 +69,62 @@ const (
 	ScreenWidth  = 1024
 	ScreenHeight = 768
 	// the trees and buildings unfolded round the camera and what walks among them
-	MaxEntCount = 100_000
+	MaxEntCount = 250_000
+	// the rooms the board's lattice keeps cells for, of the ground floors and porches of the
+	// settlements' houses
+	RoomsHung = 50_000
 
-	// a sector's side in cells, gramap's fields' grain: Buckets of the space's buckets, which
-	// MaxEntCount makes 64 world units a side
+	// a sector's side in cells, gramap's fields' grain
 	sectorCells = 16
-	Buckets     = sectorCells * CellSize / 64
 	// seconds a sector lies at L4 before the trees, the houses and the caravans' men fold
 	FoldAfter = 3
 	// the side of a field's own box at the middle of its rectangle
 	fieldPx = 16
 	// the zoom the game starts at, raised by the camera to the one fitting the world in the window,
-	// 0.18 in 1024 by 768, 0.28 in 1920 by 1080 and 0.38 in 2560 by 1440: L4 in a window up to
-	// about 2700 pixels wide at 16:9, the forests and the settlements in the sheet, the caravans
-	// and the travellers far off
+	// 0.18 in 1024 by 768, 0.28 in 1920 by 1080 and 0.38 in 2560 by 1440: the strategic scale, L5
+	// in a window up to about 2500 pixels wide at 16:9 and L4 past it, the forests and the
+	// settlements in the sheet, the caravans and the travellers far off
 	StartZoom = 0.15
 )
 
 //go:embed geography.yaml geography
 var mapFile embed.FS
 
-// A cell is 100 m of Madeira; the figures on it are drawn 15 times bigger than life.
-var scale = world.Scale{Metres: 100.0 / CellSize, Figures: 15}
+// A cell is 100 m of Madeira; the figures on it are drawn 5 times bigger than life.
+var scale = world.Scale{Metres: 100.0 / CellSize, Figures: 5}
 
-// figure is how tall a walker stands as drawn: what passes under a bridge.
-var figure = scale.Figure(1.8)
+// the pixels a figure's metre spans where L1 to L5 begin: the close scale from a crown of 5 m
+// 60 pixels across, L1 alone, within closeRing of the camera's eye, there the trees standing whole
+// whatever the frame budget; L2 from one of 15, L3 down to 10, L4, the sheet, under that
+var ladder = [lod.Levels - 1]float32{0, 12, 3, 2, 0.6, 0}
+
+// how far from the camera's eye a sector is held at the close scale, metres: one to four
+// sectors of 1.6 km about the eye
+const closeRing = 400
+
+// how far behind a unit the camera rides, a figure's metres
+const armLength = 20
+
+// scales are the ladder's thresholds in the pixels a world unit spans
+func scales() [lod.Levels - 1]float32 {
+	var s [lod.Levels - 1]float32
+	for k, px := range ladder {
+		s[k] = px / scale.Figure(1)
+	}
+	return s
+}
+
+// maxSize is the most an entity's box may be: a cell, the deck or the ford over one, or the box
+// round the largest building at any turn
+func maxSize() uint32 { return uint32(math.Ceil(float64(max(CellSize, widest())))) }
+
+// buckets is a sector's side in the space's buckets: the least power of two holding two of the
+// largest entity, the bucket the world makes for so many entities
+func buckets() int { return sectorCells * CellSize >> (bits.Len32(2*maxSize() - 1)) }
+
+// figure is how tall a walker stands, as its model does under its hat: what passes under a
+// bridge and what a roof stops.
+var figure = scale.Figure(1.7)
 
 type arena struct {
 	world      *world.Plugin
@@ -136,11 +170,16 @@ func main() {
 			"the hour, the date and the weather shown as -hud says (bar: one at the top; " +
 			"widgets: apart, by the corners). Its forests and its settlements' yards are " +
 			"photographed into a sheet from afar, kept between runs, and plant their trees " +
-			"as the camera comes near; the settlements' buildings stand as solids at every " +
-			"distance, a cottage, a town's house or a chapel a built cell, washed white or in " +
-			"a pastel and dressed in basalt, their windows lit at dusk; caravans, a wagon and " +
-			"three porters, and " +
-			"travellers go to and fro along the roads, far off an icon of their kind a sector " +
+			"as the camera comes near; the settlements' buildings stand at every distance, " +
+			"wherever they fit on built ground, fronting their streets, clear of each " +
+			"other and of the yards' trees: cottages, thatch round Santana, " +
+			"byres, a town's houses, a church or a chapel at a settlement's heart, a fort " +
+			"on a parish's shore, a lighthouse on each end of the island, their windows lit " +
+			"at dusk. Its buildings, its trees, its walkers, a caravan's wagon, the lamps " +
+			"and a bridge's piers are models made in Blender, painted from pictures; " +
+			"caravans, a wagon " +
+			"and three porters, and travellers go to and fro along the roads, far off an " +
+			"icon of their kind a sector " +
 			"with their number over it (F10: points, the numbers off); a band of thirty " +
 			"walkers stands on the plateau, one icon far off, and a lookout at its eastern " +
 			"edge faces the peaks. Select a unit: V " +
@@ -158,17 +197,12 @@ func main() {
 		World(world.Config{
 			Scale: scale,
 			Space: world.SpaceCfg{Width: WorldWidth, Height: WorldHeight},
-			Entities: world.EntitiesCfg{
-				MaxCount: MaxEntCount,
-				MinSize:  2,
-				MaxSize:  CellSize,
-			},
-			Sectors: world.SectorsCfg{Buckets: Buckets},
+			// a walker is under a world unit across
+			Entities: world.EntitiesCfg{MaxCount: MaxEntCount, MaxSize: maxSize()},
+			Sectors:  world.SectorsCfg{Buckets: buckets()},
 			LOD: lod.Ladder{
-				// the close scale from a tree of 60 pixels, its L0 of 120: there the trees stand
-				// whole whatever the frame budget; L2 from one of 12, L3 down to 8, L4, the sheet,
-				// under that
-				Scales: [lod.Levels - 1]float32{5, 2.5, 0.6, 0.4, 0.12, 0},
+				Scales: scales(),
+				Rings:  [lod.Levels - 1]float32{lod.L1: scale.Units(closeRing)},
 				Sight:  scale.Units(30_000),
 				Fog:    scale.Units(6_000),
 				Fold:   FoldAfter,
@@ -213,12 +247,17 @@ func routes() navigation.Cache {
 }
 
 func (a *arena) makePlugins(w *world.Plugin) {
+	if side := w.Read(0).SectorSide(); side != sectorCells*CellSize {
+		panic(fmt.Sprintf("a sector is %v world units a side, not the %d cells of gramap's "+
+			"fields: buckets() reads the world's buckets wrong", side, sectorCells))
+	}
 	a.world = w
 	a.motion = motion.NewPlugin(a.world)
-	grid := grid.DefaultGrids{}.Square(GridWidth, GridHeight, CellSize)
+	square := grid.DefaultGrids{}.Square(GridWidth, GridHeight, CellSize)
 	a.collision = collision.NewPlugin(a.world, a.motion)
 	a.light = light.NewPlugin(a.world, light.Config{LampShadows: true})
-	a.board = board.NewPlugin(grid, &cell.SingleOccupancy{}, a.world).
+	a.board = board.NewPlugin(grid.DefaultGrids{}.Roomed(square, RoomsHung),
+		&cell.SingleOccupancy{}, a.world).
 		WithMotion(a.motion, madeira{cell.DefaultHiking}).
 		WithCollision(a.collision).
 		WithLog(log.Default())
@@ -239,8 +278,11 @@ func (a *arena) makePlugins(w *world.Plugin) {
 	a.tunnels = underground.NewPlugin(a.world, a.board, underground.Config{Rules: tunnelling}).
 		WithShaper(a.topography.Write())
 	a.interiors = interiors.NewPlugin(a.world, a.board)
-	a.forest = forest.NewPlugin(a.world, a.board)
-	a.buildings = buildings.NewPlugin(a.world, a.board)
+	a.forest = forest.NewPlugin(a.world, a.board).WithLight(a.light)
+	a.buildings = buildings.NewPlugin(a.world, a.board).
+		WithRooms(a.interiors).
+		WithCollision(a.collision).
+		WithLight(a.light)
 	a.selection = selection.NewPlugin(a.world)
 	a.driving = driving.NewPlugin(a.world, a.motion, a.selection).WithGround(a.board)
 	a.nav = navigation.NewPlugin(a.board, a.world, a.motion, a.selection, a.driving).
@@ -285,7 +327,13 @@ func (a *arena) makePlugins(w *world.Plugin) {
 		Levers:      []cameras.Lever{a.world.Detail(), a.light.Write(), a.atmosphere.Write()},
 		Tactical:    cameras.Knobs{Strategy: cameras.InLayers, Layers: true},
 		Riding:      cameras.Knobs{Strategy: cameras.InLayers, Layers: true},
-		Arm:         cameras.Arm{Pitch: 20, Distance: 3, Aim: 1, Tilts: true, Zooms: true},
+		Arm: cameras.Arm{
+			Pitch:    20,
+			Distance: scale.Figure(armLength) / CellSize,
+			Aim:      1,
+			Tilts:    true,
+			Zooms:    true,
+		},
 	})
 	a.minimap = minimap.NewPlugin(a.world, a.topography.Write(), minimap.Config{
 		Reach:   scale.Units(12_000),
@@ -304,6 +352,8 @@ func (a *arena) makePlugins(w *world.Plugin) {
 	a.atmosphere.CastClouds(atmosphere.CloudShadows{Ground: true, Figures: true, High: true})
 	a.cameras.Write().ShowZones(true)
 	a.buildings.Write().OpenRooms(false)
+	// its models whole down to L2: at L3 a tree is a dozen pixels, a card of itself
+	a.world.Write().Coarsen(world.BodiesFeature, 1)
 }
 
 func (a *arena) definePlayers() error {
@@ -414,11 +464,24 @@ func (a *arena) defineFigures() {
 	a.board.Tiles(tiles()...)
 	a.board.Surfaces(surface{})
 	a.board.Figures(
-		walker{kind: UnitKind, color: playerColor, ordered: true},
-		walker{kind: PlateauKind, color: playerColor, highland: true, member: MemberRole},
-		walker{kind: LookoutKind, color: playerColor, highland: true, facing: geom.NewVec(1, 0)},
+		walker{kind: UnitKind, model: "walker", color: playerColor, ordered: true},
+		walker{
+			kind:     PlateauKind,
+			model:    "walker",
+			color:    playerColor,
+			highland: true,
+			member:   MemberRole,
+		},
+		walker{
+			kind:     LookoutKind,
+			model:    "walker",
+			color:    playerColor,
+			highland: true,
+			facing:   geom.NewVec(1, 0),
+		},
 		walker{
 			kind:    RivalKind,
+			model:   "rival",
 			color:   rivalColor,
 			ordered: true,
 			banner:  world.BannerStyle{Shape: render.BadgeDiamond},
@@ -472,9 +535,11 @@ func (a *arena) spawn() error {
 		return err
 	}
 	built := laid(a.board, level)
+	shore := shoreOf(a.board, level)
+	lighthouses(a.board, a.buildings.Write(), level)
 	err = board.Each(level, func(name string, r fieldRow, _ string) error {
 		if name == SettlementKind {
-			settle(a.board, a.buildings.Write(), r, built)
+			settle(a.board, a.buildings.Write(), level, r, built, shore)
 		}
 		return nil
 	})
@@ -517,6 +582,7 @@ func (a *arena) update(ctx goke.RunCtx, d time.Duration) {
 	a.tunnels.RunPlan(ctx, d)
 	a.world.RunPlan(ctx, d)
 	a.buildings.RunPlan(ctx, d)
+	a.forest.RunPlan(ctx, d)
 	a.light.RunPlan(ctx, d)
 	a.motion.RunPlan(ctx, d)
 	a.collision.RunPlan(ctx, d)

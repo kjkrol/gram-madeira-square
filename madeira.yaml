@@ -4,7 +4,7 @@ area:
   cells: [640, 320]
   cell: 100 # metres
   units: 32
-  figures: 15 # times bigger than life the demos draw their figures: a man, a deck, a tunnel
+  figures: 5 # times bigger than life the demos draw their figures: a man, a deck, a tunnel
   sea: 10 # cells of sea round the land at least: the area grows where it has fewer
 # the sea's bed, as deep as the tiles tell at a zoom that has the sea's depths, the finer ones
 # having none; deeper than deepest the water hides it anyway
@@ -35,7 +35,7 @@ rivers:
   meander: 15
   ford: {every: 24, slope: 0.1}
 roads:
-  width: 7
+  width: 9.6 # world units: a road 6 m wide in life, drawn as many times life as the figures
   deck: 12
   thickness: 0.2 # metres of a deck in life
   cut: 200 # metres a corner is dug down at most, a bridge's head too

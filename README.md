@@ -5,7 +5,7 @@ engine and the tool that makes their maps of the real island.
 
 | Demo | What it shows |
 |---|---|
-| [`relief`](relief) | Madeira in relief, its true heights: light, water, the sea over its bed, roads, bridges and tunnels, the weather, the ground textured from photographs (`-look ghibli` paints it), forests and settlements as fields unfolding near and photographed into a sheet far off, the settlements' buildings as solids, caravans and travellers on the roads, the camera on a stick or behind a unit |
+| [`relief`](relief) | Madeira in relief, its true heights: light, water, the sea over its bed, roads, bridges and tunnels, the weather, the ground textured from photographs (`-look ghibli` paints it), forests and settlements as fields unfolding near and photographed into a sheet far off, the settlements' buildings (cottages, thatch, town houses, churches, forts, lighthouses; houses in real metres, several to a cell along a street, walked into by their doors: a house's rooms within, a lamp each, stairs between its storeys, steps of basalt before its door on a slope), trees, walkers, wagons, lamps and piers as models made in Blender (`relief/models/make.py`), caravans and travellers on the roads, the camera on a stick or behind a unit |
 | [`flat`](flat) | The same island on the simple map: a flat board, its settlements as cells of their own, bands for the ways, bridges and fords, a minimap round the camera |
 
 ```bash

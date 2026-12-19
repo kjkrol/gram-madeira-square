@@ -20,16 +20,16 @@ import (
 	"github.com/kjkrol/gram/plugins/selection"
 	"github.com/kjkrol/gram/plugins/vision"
 	"github.com/kjkrol/gram/plugins/world"
-	"github.com/kjkrol/gram/render"
 )
 
-const (
-	walkerPx = 22
-	sprint   = 4
-)
+const sprint = 4
 
-// three quarters of a cell a second: a man walks 1.4 m/s
-var walkerSpeed = scale.Units(75)
+// a figure's 5 m a second, brisker than a man's 1.4 m/s
+var walkerSpeed = scale.Figure(5)
+
+// two steps of the walk the people's models are made with: what the clip covers going round
+// once
+var walkStride = scale.Figure(1.4)
 
 // walking is how whoever goes on foot steers, a caravan's wagon keeping its porters' pace
 var walking = steering.Steering{
@@ -45,7 +45,9 @@ var walking = steering.Steering{
 // ordered one sets out for its target from the map, a highland one climbs the steeper slopes, a
 // member one is a part of an aggregate.
 type walker struct {
-	kind     string
+	kind string
+	// the model it stands as, of models/make.py
+	model    string
 	color    color.RGBA
 	ordered  bool
 	highland bool
@@ -101,8 +103,8 @@ func (wk walker) Define(b *board.Plugin) {
 func leaping() comp.Comp { return comp.Const(gravity.Body{Leap: scale.Figure(1.5)}) }
 
 func (wk walker) Look(a *world.Atlas, w *world.Plugin) {
-	slot := a.Add(kind.Named[unitRow](w.Kinds(), wk.kind), walkerPx, render.Solid(wk.color)).
-		Upright().
+	slot := a.AddMesh(kind.Named[unitRow](w.Kinds(), wk.kind), modelPx, mesh(wk.model)).
+		Clip(WalkClip).WhileMoving().Striding(walkStride).
 		Uncovered().
 		Styled(selection.Highlight{Line: wk.color, Width: 2}).
 		Styled(minimap.Mark{Color: wk.color, Size: 5})
@@ -119,7 +121,12 @@ func looking() []comp.Comp {
 			Radius: scale.Units(10000),
 			Ahead:  true,
 		}),
-		comp.Const(world.Eye{Angle: 72 * math.Pi / 180, Vertical: 50 * math.Pi / 180}),
+		// its eyes where its model's face is
+		comp.Const(world.Eye{
+			Height:   scale.Figure(1.5),
+			Angle:    72 * math.Pi / 180,
+			Vertical: 50 * math.Pi / 180,
+		}),
 	}
 }
 
