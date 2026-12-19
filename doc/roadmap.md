@@ -30,7 +30,7 @@ What is left in the engine's plugins is in gram's own `doc/roadmap.md`.
   some 13 000 with a type and 11 745 with their levels: the kind of building a cell by the tags, 34
   kinds proposed (dwellings, tourism and trade, public, industry and infrastructure) and 18
   landmarks in their true places.
-- **The world is full on a big screen** (2026-11-17) — the relief demo's world holds 40 000 entities
+- **The world is full on a big screen** (2026-11-17) — the relief demo's world holds 250 000 entities
   (`MaxEntCount`); a big window zoomed in unfolds more sectors than that, the world refuses the
   parts past it (a log line a part) and the far sectors stand without some of their trees and of
   their buildings' entities. A higher cap, or the full levels held to a ring round the camera

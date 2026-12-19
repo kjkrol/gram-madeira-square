@@ -23,6 +23,9 @@ const (
 	BuiltCell      = "built"
 	IceCell        = "ice"
 
+	// the clip of a walker's file it walks in
+	WalkClip = "Walk"
+
 	BloodMoonEf    = "blood moon"
 	WindwardRainEf = "windward rain"
 	GatheringEf    = "gathering"
@@ -81,9 +84,24 @@ const (
 	BananaKind     = "banana"
 	VineKind       = "vine"
 	SettlementKind = "settlement"
-	HouseKind      = "house"
-	TownhouseKind  = "townhouse"
 	ChapelKind     = "chapel"
+	ElementarKind  = "casa-elementar"
+	PescadorKind   = "casa-pescador"
+	AlpendreKind   = "casa-alpendre"
+	SobradoKind    = "casa-sobrado"
+	VendaKind      = "venda"
+	QuintaKind     = "quinta"
+	MoradiaKind    = "moradia"
+	PredioKind     = "predio"
+	ModernaKind    = "casa-moderna"
+	BlocoKind      = "bloco"
+	AdegaKind      = "adega"
+	EngenhoKind    = "engenho"
+	SantanaKind    = "casa-santana"
+	PalheiroKind   = "palheiro"
+	IgrejaKind     = "igreja"
+	ForteKind      = "forte"
+	FarolKind      = "farol"
 	LampKind       = "lamp"
 
 	PlayerSide  = "player"
@@ -101,11 +119,11 @@ const (
 
 	// SheetsVersion is how the fields are planted: a change to the forests', the settlements' or
 	// their parts' rules or looks changes it, or the sheets kept from an earlier run show the old.
-	SheetsVersion = "madeira-7"
+	SheetsVersion = "madeira-12"
 	// RoutesVersion is how the steps are priced: a change to the mobility, the kinds' paces or
 	// the unit kinds' bodies changes it, or the hierarchy kept from an earlier run climbs the
 	// old prices.
-	RoutesVersion = "madeira-2"
+	RoutesVersion = "madeira-5"
 )
 
 func snowyCell(kind string) string { return "snowy " + kind }

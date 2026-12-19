@@ -16,7 +16,6 @@ import (
 	"github.com/kjkrol/gram/plugins/navigation"
 	"github.com/kjkrol/gram/plugins/selection"
 	"github.com/kjkrol/gram/plugins/world"
-	"github.com/kjkrol/gram/render"
 )
 
 // how long a traveller stays at either end of its way
@@ -52,8 +51,8 @@ func (traveller) Define(b *board.Plugin) {
 }
 
 func (t traveller) Look(a *world.Atlas, w *world.Plugin) {
-	a.Add(kind.Named[travellerRow](w.Kinds(), TravellerKind), iconPx, render.Solid(t.color)).
-		Upright().
+	a.AddMesh(kind.Named[travellerRow](w.Kinds(), TravellerKind), modelPx, mesh("traveller")).
+		Clip(WalkClip).WhileMoving().Striding(walkStride).
 		Uncovered().
 		Styled(selection.Highlight{Line: t.color, Width: 2}).
 		Styled(minimap.Mark{Color: t.color, Size: 5}).
