@@ -55,22 +55,22 @@ board:
     - {kind: growth, from: [352, 64], to: [367, 79], cells: 219}
     - {kind: settlement, from: [360, 64], to: [367, 77], cells: 17}
     - {kind: growth, from: [368, 64], to: [383, 79], cells: 195}
-    - {kind: settlement, from: [369, 64], to: [383, 76], cells: 17}
+    - {kind: settlement, from: [368, 64], to: [383, 76], cells: 18}
     - {kind: growth, from: [320, 65], to: [335, 79], cells: 195}
     - {kind: settlement, from: [320, 65], to: [331, 71], cells: 15}
     - {kind: settlement, from: [157, 66], to: [157, 66], cells: 1}
-    - {kind: settlement, from: [288, 66], to: [303, 79], cells: 24}
+    - {kind: settlement, from: [288, 66], to: [303, 79], cells: 28}
     - {kind: growth, from: [304, 67], to: [319, 79], cells: 165}
     - {kind: growth, from: [384, 67], to: [398, 79], cells: 101}
-    - {kind: growth, from: [288, 68], to: [303, 79], cells: 141}
+    - {kind: growth, from: [288, 68], to: [303, 79], cells: 139}
     - {kind: settlement, from: [53, 69], to: [63, 79], cells: 19}
     - {kind: settlement, from: [170, 69], to: [170, 69], cells: 1}
-    - {kind: settlement, from: [177, 70], to: [185, 79], cells: 16}
+    - {kind: settlement, from: [177, 70], to: [185, 79], cells: 15}
     - {kind: settlement, from: [340, 70], to: [344, 77], cells: 11}
     - {kind: settlement, from: [306, 71], to: [319, 79], cells: 9}
     - {kind: settlement, from: [384, 71], to: [389, 78], cells: 12}
     - {kind: growth, from: [176, 72], to: [191, 79], cells: 77}
-    - {kind: settlement, from: [275, 72], to: [287, 79], cells: 11}
+    - {kind: settlement, from: [275, 73], to: [287, 79], cells: 13}
     - {kind: growth, from: [272, 74], to: [287, 79], cells: 47}
     - {kind: growth, from: [43, 77], to: [47, 79], cells: 8}
     - {kind: growth, from: [48, 80], to: [63, 95], cells: 182}
@@ -111,7 +111,7 @@ board:
     - {kind: growth, from: [416, 90], to: [418, 92], cells: 5}
     - {kind: growth, from: [43, 91], to: [47, 94], cells: 14}
     - {kind: settlement, from: [401, 91], to: [403, 95], cells: 6}
-    - {kind: settlement, from: [236, 92], to: [239, 95], cells: 5}
+    - {kind: settlement, from: [237, 92], to: [239, 95], cells: 4}
     - {kind: settlement, from: [64, 93], to: [64, 93], cells: 1}
     - {kind: growth, from: [49, 96], to: [63, 111], cells: 117}
     - {kind: settlement, from: [56, 96], to: [63, 110], cells: 18}
@@ -142,10 +142,10 @@ board:
     - {kind: settlement, from: [384, 96], to: [399, 111], cells: 19}
     - {kind: growth, from: [400, 96], to: [415, 111], cells: 213}
     - {kind: settlement, from: [400, 96], to: [407, 111], cells: 14}
-    - {kind: settlement, from: [240, 98], to: [255, 111], cells: 24}
+    - {kind: settlement, from: [240, 98], to: [255, 111], cells: 21}
     - {kind: settlement, from: [367, 100], to: [367, 100], cells: 1}
     - {kind: growth, from: [416, 103], to: [426, 111], cells: 13}
-    - {kind: settlement, from: [256, 106], to: [258, 111], cells: 7}
+    - {kind: settlement, from: [256, 106], to: [258, 109], cells: 6}
     - {kind: settlement, from: [416, 107], to: [420, 111], cells: 9}
     - {kind: settlement, from: [64, 109], to: [64, 109], cells: 1}
     - {kind: growth, from: [55, 112], to: [63, 127], cells: 102}
@@ -246,8 +246,8 @@ board:
     - {kind: growth, from: [416, 144], to: [431, 159], cells: 256}
     - {kind: growth, from: [432, 144], to: [447, 159], cells: 246}
     - {kind: settlement, from: [432, 144], to: [444, 152], cells: 7}
-    - {kind: growth, from: [448, 144], to: [463, 159], cells: 253}
-    - {kind: settlement, from: [449, 144], to: [451, 148], cells: 3}
+    - {kind: growth, from: [448, 144], to: [463, 159], cells: 254}
+    - {kind: settlement, from: [449, 144], to: [451, 147], cells: 2}
     - {kind: growth, from: [464, 144], to: [479, 159], cells: 256}
     - {kind: growth, from: [480, 144], to: [495, 159], cells: 249}
     - {kind: growth, from: [496, 144], to: [511, 159], cells: 207}
@@ -287,17 +287,17 @@ board:
     - {kind: growth, from: [480, 160], to: [495, 172], cells: 127}
     - {kind: growth, from: [496, 160], to: [511, 175], cells: 208}
     - {kind: growth, from: [512, 160], to: [524, 172], cells: 98}
-    - {kind: settlement, from: [519, 160], to: [527, 169], cells: 38}
+    - {kind: settlement, from: [519, 160], to: [527, 169], cells: 39}
     - {kind: growth, from: [192, 162], to: [207, 175], cells: 49}
     - {kind: settlement, from: [434, 162], to: [446, 175], cells: 7}
     - {kind: settlement, from: [480, 162], to: [495, 175], cells: 60}
     - {kind: settlement, from: [528, 162], to: [542, 168], cells: 6}
     - {kind: settlement, from: [553, 162], to: [554, 163], cells: 3}
-    - {kind: settlement, from: [113, 163], to: [127, 175], cells: 37}
+    - {kind: settlement, from: [113, 163], to: [127, 175], cells: 36}
     - {kind: growth, from: [176, 163], to: [191, 175], cells: 96}
     - {kind: settlement, from: [450, 164], to: [453, 169], cells: 3}
-    - {kind: settlement, from: [256, 165], to: [264, 175], cells: 7}
-    - {kind: settlement, from: [469, 165], to: [479, 170], cells: 12}
+    - {kind: settlement, from: [256, 165], to: [264, 175], cells: 8}
+    - {kind: settlement, from: [469, 165], to: [479, 172], cells: 13}
     - {kind: settlement, from: [309, 167], to: [310, 175], cells: 8}
     - {kind: settlement, from: [128, 168], to: [143, 175], cells: 22}
     - {kind: settlement, from: [144, 172], to: [144, 173], cells: 2}
@@ -306,9 +306,9 @@ board:
     - {kind: growth, from: [98, 176], to: [111, 184], cells: 58}
     - {kind: settlement, from: [104, 176], to: [111, 181], cells: 10}
     - {kind: growth, from: [112, 176], to: [127, 191], cells: 74}
-    - {kind: settlement, from: [112, 176], to: [127, 188], cells: 41}
-    - {kind: growth, from: [128, 176], to: [143, 191], cells: 108}
-    - {kind: settlement, from: [128, 176], to: [143, 191], cells: 67}
+    - {kind: settlement, from: [112, 176], to: [127, 188], cells: 43}
+    - {kind: growth, from: [128, 176], to: [143, 191], cells: 109}
+    - {kind: settlement, from: [128, 176], to: [143, 191], cells: 63}
     - {kind: growth, from: [144, 176], to: [159, 191], cells: 163}
     - {kind: growth, from: [160, 176], to: [175, 191], cells: 228}
     - {kind: growth, from: [176, 176], to: [191, 191], cells: 248}
@@ -330,22 +330,22 @@ board:
     - {kind: settlement, from: [439, 176], to: [440, 177], cells: 2}
     - {kind: growth, from: [448, 176], to: [463, 191], cells: 210}
     - {kind: growth, from: [464, 176], to: [479, 191], cells: 169}
-    - {kind: settlement, from: [481, 176], to: [495, 187], cells: 51}
+    - {kind: settlement, from: [481, 176], to: [495, 187], cells: 55}
     - {kind: growth, from: [496, 176], to: [506, 191], cells: 41}
-    - {kind: settlement, from: [496, 176], to: [505, 191], cells: 62}
+    - {kind: settlement, from: [496, 176], to: [505, 191], cells: 57}
     - {kind: settlement, from: [144, 177], to: [152, 191], cells: 28}
     - {kind: settlement, from: [161, 177], to: [169, 191], cells: 10}
     - {kind: settlement, from: [253, 177], to: [255, 183], cells: 5}
-    - {kind: growth, from: [480, 178], to: [495, 191], cells: 147}
+    - {kind: growth, from: [480, 178], to: [495, 191], cells: 146}
     - {kind: growth, from: [224, 179], to: [239, 191], cells: 157}
     - {kind: settlement, from: [449, 181], to: [451, 183], cells: 5}
     - {kind: settlement, from: [307, 182], to: [317, 190], cells: 21}
     - {kind: growth, from: [338, 182], to: [346, 191], cells: 49}
     - {kind: settlement, from: [183, 187], to: [183, 187], cells: 1}
     - {kind: growth, from: [128, 192], to: [143, 200], cells: 47}
-    - {kind: settlement, from: [131, 192], to: [143, 196], cells: 18}
+    - {kind: settlement, from: [131, 192], to: [143, 198], cells: 20}
     - {kind: growth, from: [144, 192], to: [159, 207], cells: 139}
-    - {kind: settlement, from: [144, 192], to: [157, 207], cells: 27}
+    - {kind: settlement, from: [144, 192], to: [157, 207], cells: 28}
     - {kind: growth, from: [160, 192], to: [175, 207], cells: 100}
     - {kind: settlement, from: [162, 192], to: [175, 207], cells: 60}
     - {kind: growth, from: [176, 192], to: [191, 207], cells: 171}
@@ -384,7 +384,7 @@ board:
     - {kind: growth, from: [160, 208], to: [175, 223], cells: 81}
     - {kind: settlement, from: [161, 208], to: [175, 222], cells: 39}
     - {kind: growth, from: [176, 208], to: [191, 223], cells: 79}
-    - {kind: settlement, from: [176, 208], to: [191, 223], cells: 63}
+    - {kind: settlement, from: [176, 208], to: [191, 223], cells: 64}
     - {kind: growth, from: [192, 208], to: [207, 223], cells: 169}
     - {kind: growth, from: [208, 208], to: [223, 223], cells: 231}
     - {kind: growth, from: [224, 208], to: [239, 223], cells: 178}
@@ -392,7 +392,7 @@ board:
     - {kind: growth, from: [256, 208], to: [271, 223], cells: 226}
     - {kind: growth, from: [272, 208], to: [287, 223], cells: 198}
     - {kind: growth, from: [288, 208], to: [303, 223], cells: 195}
-    - {kind: settlement, from: [288, 208], to: [293, 223], cells: 19}
+    - {kind: settlement, from: [288, 208], to: [293, 223], cells: 21}
     - {kind: growth, from: [304, 208], to: [319, 223], cells: 252}
     - {kind: growth, from: [320, 208], to: [335, 223], cells: 256}
     - {kind: growth, from: [336, 208], to: [351, 223], cells: 204}
@@ -404,7 +404,7 @@ board:
     - {kind: growth, from: [432, 208], to: [447, 223], cells: 222}
     - {kind: growth, from: [448, 208], to: [463, 223], cells: 223}
     - {kind: growth, from: [464, 208], to: [479, 223], cells: 112}
-    - {kind: settlement, from: [465, 208], to: [479, 223], cells: 39}
+    - {kind: settlement, from: [465, 208], to: [479, 223], cells: 40}
     - {kind: growth, from: [480, 208], to: [495, 218], cells: 10}
     - {kind: settlement, from: [480, 208], to: [493, 219], cells: 47}
     - {kind: settlement, from: [261, 209], to: [271, 214], cells: 5}
@@ -419,13 +419,13 @@ board:
     - {kind: settlement, from: [443, 217], to: [443, 217], cells: 1}
     - {kind: settlement, from: [454, 221], to: [461, 223], cells: 7}
     - {kind: growth, from: [176, 224], to: [191, 231], cells: 41}
-    - {kind: settlement, from: [182, 224], to: [190, 232], cells: 19}
+    - {kind: settlement, from: [182, 224], to: [190, 232], cells: 18}
     - {kind: growth, from: [192, 224], to: [207, 234], cells: 66}
-    - {kind: settlement, from: [193, 224], to: [207, 233], cells: 37}
+    - {kind: settlement, from: [192, 224], to: [207, 233], cells: 40}
     - {kind: growth, from: [208, 224], to: [223, 238], cells: 129}
     - {kind: settlement, from: [208, 224], to: [222, 236], cells: 26}
     - {kind: growth, from: [224, 224], to: [239, 239], cells: 108}
-    - {kind: settlement, from: [224, 224], to: [239, 239], cells: 36}
+    - {kind: settlement, from: [224, 224], to: [239, 239], cells: 35}
     - {kind: growth, from: [240, 224], to: [255, 239], cells: 163}
     - {kind: growth, from: [256, 224], to: [271, 239], cells: 171}
     - {kind: growth, from: [272, 224], to: [287, 239], cells: 204}
@@ -444,8 +444,8 @@ board:
     - {kind: growth, from: [432, 224], to: [447, 239], cells: 169}
     - {kind: growth, from: [448, 224], to: [463, 239], cells: 132}
     - {kind: settlement, from: [448, 224], to: [463, 239], cells: 29}
-    - {kind: growth, from: [464, 224], to: [473, 234], cells: 35}
-    - {kind: settlement, from: [464, 224], to: [475, 239], cells: 33}
+    - {kind: growth, from: [464, 224], to: [473, 234], cells: 34}
+    - {kind: settlement, from: [464, 224], to: [475, 239], cells: 35}
     - {kind: settlement, from: [274, 225], to: [287, 232], cells: 8}
     - {kind: settlement, from: [352, 225], to: [367, 239], cells: 55}
     - {kind: settlement, from: [400, 225], to: [415, 239], cells: 12}
@@ -458,67 +458,67 @@ board:
     - {kind: settlement, from: [384, 232], to: [385, 237], cells: 5}
     - {kind: settlement, from: [222, 240], to: [223, 243], cells: 4}
     - {kind: growth, from: [225, 240], to: [239, 245], cells: 35}
-    - {kind: settlement, from: [225, 240], to: [239, 246], cells: 28}
+    - {kind: settlement, from: [225, 240], to: [239, 246], cells: 27}
     - {kind: growth, from: [240, 240], to: [255, 252], cells: 66}
-    - {kind: settlement, from: [240, 240], to: [255, 248], cells: 39}
+    - {kind: settlement, from: [240, 240], to: [255, 248], cells: 40}
     - {kind: growth, from: [256, 240], to: [271, 255], cells: 140}
     - {kind: growth, from: [272, 240], to: [287, 255], cells: 155}
     - {kind: growth, from: [288, 240], to: [303, 255], cells: 101}
     - {kind: settlement, from: [288, 240], to: [303, 255], cells: 59}
     - {kind: growth, from: [304, 240], to: [319, 255], cells: 123}
-    - {kind: settlement, from: [304, 240], to: [318, 255], cells: 41}
+    - {kind: settlement, from: [304, 240], to: [318, 255], cells: 40}
     - {kind: growth, from: [320, 240], to: [335, 255], cells: 92}
     - {kind: settlement, from: [322, 240], to: [335, 255], cells: 107}
     - {kind: growth, from: [336, 240], to: [346, 255], cells: 18}
     - {kind: settlement, from: [336, 240], to: [351, 255], cells: 138}
-    - {kind: settlement, from: [352, 240], to: [367, 255], cells: 149}
+    - {kind: settlement, from: [352, 240], to: [367, 255], cells: 147}
     - {kind: growth, from: [357, 240], to: [361, 249], cells: 16}
-    - {kind: growth, from: [368, 240], to: [383, 253], cells: 75}
-    - {kind: settlement, from: [368, 240], to: [383, 255], cells: 87}
+    - {kind: growth, from: [368, 240], to: [383, 253], cells: 76}
+    - {kind: settlement, from: [368, 240], to: [383, 255], cells: 89}
     - {kind: growth, from: [384, 240], to: [399, 255], cells: 108}
     - {kind: growth, from: [400, 240], to: [415, 255], cells: 151}
     - {kind: settlement, from: [401, 240], to: [415, 254], cells: 15}
     - {kind: growth, from: [416, 240], to: [431, 255], cells: 161}
     - {kind: settlement, from: [416, 240], to: [431, 255], cells: 35}
-    - {kind: growth, from: [432, 240], to: [447, 255], cells: 212}
+    - {kind: growth, from: [432, 240], to: [447, 255], cells: 213}
     - {kind: growth, from: [448, 240], to: [463, 254], cells: 111}
     - {kind: settlement, from: [448, 240], to: [463, 255], cells: 40}
     - {kind: settlement, from: [464, 240], to: [464, 247], cells: 4}
     - {kind: settlement, from: [259, 241], to: [271, 255], cells: 27}
     - {kind: settlement, from: [384, 241], to: [399, 255], cells: 81}
-    - {kind: settlement, from: [432, 242], to: [447, 255], cells: 23}
-    - {kind: settlement, from: [272, 245], to: [287, 254], cells: 18}
+    - {kind: settlement, from: [432, 242], to: [447, 255], cells: 22}
+    - {kind: settlement, from: [272, 246], to: [287, 254], cells: 17}
     - {kind: growth, from: [261, 256], to: [271, 260], cells: 40}
     - {kind: growth, from: [272, 256], to: [287, 259], cells: 31}
     - {kind: growth, from: [288, 256], to: [303, 262], cells: 38}
     - {kind: settlement, from: [289, 256], to: [303, 266], cells: 35}
     - {kind: growth, from: [304, 256], to: [319, 271], cells: 67}
-    - {kind: settlement, from: [304, 256], to: [319, 271], cells: 56}
+    - {kind: settlement, from: [304, 256], to: [319, 271], cells: 58}
     - {kind: growth, from: [320, 256], to: [335, 271], cells: 52}
     - {kind: settlement, from: [320, 256], to: [335, 271], cells: 74}
     - {kind: settlement, from: [336, 256], to: [351, 271], cells: 94}
     - {kind: growth, from: [344, 256], to: [347, 258], cells: 5}
-    - {kind: settlement, from: [352, 256], to: [367, 271], cells: 112}
-    - {kind: settlement, from: [368, 256], to: [383, 269], cells: 125}
-    - {kind: settlement, from: [384, 256], to: [399, 269], cells: 106}
+    - {kind: settlement, from: [352, 256], to: [367, 271], cells: 109}
+    - {kind: settlement, from: [368, 256], to: [383, 269], cells: 131}
+    - {kind: settlement, from: [384, 256], to: [399, 269], cells: 103}
     - {kind: growth, from: [390, 256], to: [399, 271], cells: 38}
     - {kind: growth, from: [400, 256], to: [415, 271], cells: 85}
-    - {kind: settlement, from: [416, 256], to: [431, 271], cells: 82}
+    - {kind: settlement, from: [416, 256], to: [431, 271], cells: 85}
     - {kind: growth, from: [417, 256], to: [431, 271], cells: 77}
-    - {kind: growth, from: [432, 256], to: [447, 271], cells: 91}
-    - {kind: settlement, from: [432, 256], to: [447, 271], cells: 61}
+    - {kind: growth, from: [432, 256], to: [447, 271], cells: 90}
+    - {kind: settlement, from: [432, 256], to: [447, 271], cells: 62}
     - {kind: growth, from: [448, 256], to: [459, 265], cells: 50}
     - {kind: settlement, from: [448, 256], to: [456, 261], cells: 14}
-    - {kind: settlement, from: [280, 257], to: [285, 258], cells: 2}
-    - {kind: settlement, from: [400, 257], to: [415, 271], cells: 19}
+    - {kind: settlement, from: [400, 257], to: [415, 271], cells: 18}
+    - {kind: settlement, from: [285, 258], to: [285, 258], cells: 1}
     - {kind: growth, from: [314, 272], to: [318, 272], cells: 5}
     - {kind: settlement, from: [321, 272], to: [335, 280], cells: 10}
     - {kind: growth, from: [327, 272], to: [330, 272], cells: 4}
-    - {kind: settlement, from: [336, 272], to: [350, 281], cells: 35}
+    - {kind: settlement, from: [336, 272], to: [349, 281], cells: 34}
     - {kind: settlement, from: [355, 272], to: [358, 273], cells: 3}
     - {kind: growth, from: [403, 272], to: [415, 276], cells: 35}
-    - {kind: growth, from: [416, 272], to: [431, 280], cells: 54}
-    - {kind: settlement, from: [416, 272], to: [429, 275], cells: 31}
+    - {kind: growth, from: [416, 272], to: [431, 280], cells: 53}
+    - {kind: settlement, from: [416, 272], to: [429, 275], cells: 32}
     - {kind: settlement, from: [433, 272], to: [441, 274], cells: 19}
     - {kind: settlement, from: [414, 273], to: [415, 274], cells: 3}
 geography:
@@ -542,24 +542,24 @@ geography:
     landcover=sand: sand
     landcover=woodland: woodland
 units:
-  - {kind: unit, side: player, start: [373, 266], target: [390, 90]} # Funchal to Santana
+  - {kind: unit, side: player, start: [372, 266], target: [390, 90]} # Funchal to Santana
   - {kind: unit, side: player, start: [500, 196], target: [293, 263]} # Machico to Câmara de Lobos
   - {kind: unit, side: player, start: [386, 193], target: [413, 110]} # Poiso to Faial
-  - {kind: rival, side: rival, start: [480, 220], target: [373, 266]} # Santa Cruz to Funchal
-  - {kind: rival, side: rival, start: [390, 90], target: [423, 263]} # Santana to Caniço
-  - {kind: rival, side: rival, start: [290, 70], target: [386, 193]} # Ponta Delgada to Poiso
-  - {kind: hawk, side: reserve, start: [263, 147], target: [373, 266]} # Encumeada to Funchal
+  - {kind: rival, side: rival, start: [480, 220], target: [372, 266]} # Santa Cruz to Funchal
+  - {kind: rival, side: rival, start: [390, 90], target: [423, 262]} # Santana to Caniço
+  - {kind: rival, side: rival, start: [290, 69], target: [386, 193]} # Ponta Delgada to Poiso
+  - {kind: hawk, side: reserve, start: [263, 147], target: [372, 266]} # Encumeada to Funchal
   # caravans and travellers going to and fro along the roads
-  - {kind: caravan, side: reserve, start: [367, 267], target: [500, 190]} # Funchal and Machico
+  - {kind: caravan, side: reserve, start: [367, 268], target: [499, 190]} # Funchal and Machico
   - {kind: caravan, side: reserve, start: [366, 267], target: [220, 237]} # Funchal and Ribeira Brava
-  - {kind: caravan, side: reserve, start: [120, 185], target: [124, 24]} # Calheta and Porto Moniz
-  - {kind: caravan, side: reserve, start: [291, 71], target: [393, 92]} # Ponta Delgada and Santana
-  - {kind: caravan, side: reserve, start: [393, 92], target: [415, 116]} # Santana and Faial
+  - {kind: caravan, side: reserve, start: [120, 186], target: [124, 23]} # Calheta and Porto Moniz
+  - {kind: caravan, side: reserve, start: [291, 70], target: [392, 93]} # Ponta Delgada and Santana
+  - {kind: caravan, side: reserve, start: [392, 93], target: [415, 116]} # Santana and Faial
   - {kind: caravan, side: reserve, start: [264, 149], target: [240, 100]} # Encumeada and São Vicente
-  - {kind: traveller, side: reserve, start: [365, 267], target: [387, 195]} # Funchal and Poiso
-  - {kind: traveller, side: reserve, start: [304, 266], target: [189, 230]} # Câmara de Lobos and Ponta do Sol
+  - {kind: traveller, side: reserve, start: [366, 268], target: [387, 195]} # Funchal and Poiso
+  - {kind: traveller, side: reserve, start: [304, 265], target: [191, 229]} # Câmara de Lobos and Ponta do Sol
   - {kind: traveller, side: reserve, start: [240, 100], target: [264, 149]} # São Vicente and Encumeada
-  - {kind: traveller, side: reserve, start: [478, 222], target: [500, 190]} # Santa Cruz and Machico
+  - {kind: traveller, side: reserve, start: [478, 221], target: [499, 190]} # Santa Cruz and Machico
   # on the plateau of Paul da Serra
   - {kind: band, side: reserve, start: [195, 133]}
   - {kind: lookout, side: player, start: [223, 139]} # standing at Paul da Serra's eastern edge, facing the peaks

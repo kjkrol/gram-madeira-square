@@ -13,6 +13,7 @@ import (
 	"github.com/kjkrol/ceremony/plan"
 	"github.com/kjkrol/gram/entity/kind"
 	"github.com/kjkrol/gram/lod"
+	"github.com/kjkrol/gram/model"
 	"github.com/kjkrol/gram/plugins/board"
 	"github.com/kjkrol/gram/plugins/board/cell"
 	"github.com/kjkrol/gram/plugins/board/unit"
@@ -21,10 +22,7 @@ import (
 	"github.com/kjkrol/gram/plugins/navigation"
 	"github.com/kjkrol/gram/plugins/selection"
 	"github.com/kjkrol/gram/plugins/world"
-	"github.com/kjkrol/gram/render"
 )
-
-const wagonPx = 12
 
 // a wagon's box across and down, narrow enough to cross a bridge's deck slantwise between its
 // railings, and how tall it stands
@@ -147,45 +145,16 @@ func (wagon) Define(b *board.Plugin) {
 		func(wagonRow) geom.Vec { return geom.Vec{} })
 	units.Define(WagonKind, unit.Mover{Domain: cell.Land}, walking,
 		ceremony.Plays(w.Roles().Named(MortalRole), w.Roles().Named(CarrierRole)),
+		comp.Const(world.RestOn(cart().Rests())),
 		leaping())
 }
 
+func cart() model.Mesh { return mesh("cart") }
+
 func (wagon) Look(a *world.Atlas, w *world.Plugin) {
-	a.AddBody(kind.Named[wagonRow](w.Kinds(), WagonKind), wagonPx, cart()).
+	a.AddMesh(kind.Named[wagonRow](w.Kinds(), WagonKind), modelPx, cart()).
 		Uncovered().
 		Styled(minimap.Mark{Color: wagonColor, Size: 4})
-}
-
-// cart is a bed on two wheels under a load covered in canvas, its shafts ahead, running along x
-func cart() world.Body {
-	m := scale.Figure
-	at := func(x, y, z float32) [3]float32 { return [3]float32{m(x), m(y), m(z)} }
-	parts := []world.Part{
-		{Shape: world.Box, From: at(-0.6, 0, 0.575), To: at(0.6, 0, 0.575), Wide: m(0.9),
-			Tip: m(0.25)},
-		{Shape: world.Box, From: at(-0.5, 0, 0.95), To: at(0.35, 0, 0.95), Wide: m(0.8),
-			Tip: m(0.5), Paint: 1},
-		{Shape: world.Cone, From: at(-0.52, 0, 1.2), To: at(0.37, 0, 1.2), Wide: m(0.76),
-			Tip: m(0.76), Paint: 2},
-	}
-	for _, y := range []float32{-1, 1} {
-		parts = append(parts,
-			world.Part{Shape: world.Cone, From: at(0, 0.45*y, 0.4), To: at(0, 0.55*y, 0.4),
-				Wide: m(0.8), Tip: m(0.8), Paint: 3},
-			world.Part{Shape: world.Box, From: at(0.6, 0.35*y, 0.6), To: at(0.72, 0.35*y, 0.55),
-				Wide: m(0.05), Tip: m(0.05)})
-	}
-	return world.Body{
-		Wide:  wagonWide,
-		Tall:  wagonTall,
-		Parts: parts,
-		Paints: []world.Paint{
-			{Colour: wagonColor, Dots: wagonGrainColor},
-			{Colour: deckColor},
-			{Colour: canvasColor},
-			{Colour: wheelColor},
-		},
-	}
 }
 
 type porterRow struct{}
@@ -208,8 +177,8 @@ func (porter) Define(b *board.Plugin) {
 }
 
 func (p porter) Look(a *world.Atlas, w *world.Plugin) {
-	a.Add(kind.Named[porterRow](w.Kinds(), PorterKind), walkerPx, render.Solid(p.color)).
-		Upright().
+	a.AddMesh(kind.Named[porterRow](w.Kinds(), PorterKind), modelPx, mesh("porter")).
+		Clip(WalkClip).WhileMoving().Striding(walkStride).
 		Uncovered().
 		Styled(minimap.Mark{Color: p.color, Size: 3})
 }

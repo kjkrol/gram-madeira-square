@@ -54,6 +54,6 @@ scripts pointed at this repository (`PROBE_DEMOS=<this folder>`, the demo dir `r
 - What the relief demo keeps between runs (the sheets, the routes' hierarchy) lies in the
   user's cache under `gram-madeira-square/relief`; a change to how fields are planted or steps
   are priced is a new `SheetsVersion` or `RoutesVersion` in `relief/names.go`.
-- The relief demo's world holds 40 000 entities (`MaxEntCount`): a big screen zoomed in unfolds
+- The relief demo's world holds 250 000 entities (`MaxEntCount`): a big screen zoomed in unfolds
   more sectors than that and the world refuses the parts past it (a log line a part).
 - Commits, pull requests, docs and comments follow gram's rules; the user tags and merges.

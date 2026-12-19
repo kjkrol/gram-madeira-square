@@ -42,6 +42,7 @@ var grounds = []ground{
 	{name: StreamCell, kind: cell.Kind{Pace: 0.2, Allows: cell.Land | wet}.Paced(wet, 1)},
 	{name: RiverCell, kind: cell.Kind{Pace: 1, Allows: wet}},
 	{name: RoadCell, kind: cell.Kind{Pace: 1, Allows: dry, Graded: true}},
+	// the lanes and yards between a settlement's houses, which stop a walker by their walls
 	{name: BuiltCell, kind: cell.Kind{Pace: 1, Allows: dry}, snowable: true},
 	{name: LaurisilvaCell, kind: wooded(2.0/15, 0.7, 20), snowable: true, upland: true},
 	{name: WoodlandCell, kind: wooded(2.0/15, 0.6, 20), snowable: true, upland: true},
