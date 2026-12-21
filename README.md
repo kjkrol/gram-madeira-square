@@ -67,6 +67,8 @@ says. `make build` and `make test` build and test everything; the Makefile runs 
   {source: corine}`: CORINE Land Cover 2018, © European Union, Copernicus Land Monitoring
   Service, European Environment Agency (EEA); the Natura 2000 sites, © EEA.
 - The ground's photographs (`relief/textures`): Poly Haven, CC0.
+- The island seen from above (`relief/geography/photo.jpg`): contains modified Copernicus
+  Sentinel data 2017–2025, clear summer days of Sentinel-2 put together.
 
 # License
 

@@ -4,60 +4,202 @@ import (
 	"embed"
 	"image"
 	"image/color"
-	"image/png"
+	"image/jpeg"
 	"log"
 	"math"
 
 	"github.com/kjkrol/gram/plugins/topography/painter"
 )
 
-// Poly Haven's, CC0: forrest_ground_01 (earth), coast_sand_01 (sand), rocky_terrain_02 (rock),
-// forest_leaves_02 (forest), snow_02 (snow), gravel_road (road), each 512 px of a 1k diffuse.
+// Poly Haven's, CC0, each 512 px of a 1k diffuse: the grass rocky_terrain_02, withered_grass,
+// grass_ground, leafy_grass and sparse_grass; the heath aerial_rocks_01, grass_ground,
+// withered_grass and brown_mud_rocks_01; the farmland brown_mud_leaves_01, grass_path_3,
+// brown_mud and grass_path_2; the laurisilva's floor forest_leaves_02, forest_leaves_03 and
+// mud_forest; the woodland's forest_leaves_04, leaves_forest_ground and dry_decay_leaves; the
+// pinewood's forest_ground_04, forrest_ground_03 and forrest_sand_01; the rock dark_rock_02 and
+// rock_3; the sand coast_sand_05 and low_tide_rocks; the road, which the lanes between houses
+// take too, gravel_road and rocky_trail; the snow snow_02 and snow_01.
 //
-//go:embed textures/*.png
+//go:embed textures/*.jpg
 var textures embed.FS
+
+// the sides of the tiles, a figure's metres: a middle tier's as wide as its photographs read from
+// above, a close one's as wide as a photograph taken standing
+const (
+	closeSide = 2
+	grassSide = 20
+	heathSide = 20
+	farmSide  = 20
+	floorSide = 15
+	rockSide  = 25
+	sandSide  = 20
+	roadSide  = 10
+	snowSide  = 20
+)
+
+// how high the close tiles stand in relief where the ground is drawn at L0: a pixel twice as
+// bright as its tile's mean so high over it, a black one as deep, in a figure's metres as the
+// tiles are laid, the photographs' depths in life scaled as their widths are
+const (
+	grassRelief  = 0.02
+	clodsRelief  = 0.03
+	litterRelief = 0.02
+	stoneRelief  = 0.02
+	sandRelief   = 0.01
+	snowRelief   = 0.01
+)
 
 // details is the texture over each kind's cells in the look named look: photographs for the
 // natural look, tiles painted here for the Ghibli one.
 func details(look string) map[string]painter.Detail {
-	var paint map[string]painter.Detail
 	switch look {
 	case NaturalLook:
-		paint = map[string]painter.Detail{
-			EarthCell:    {Image: texture("earth"), Across: 6},
-			SandCell:     {Image: texture("sand"), Across: 6},
-			RockCell:     {Image: texture("rock"), Across: 6},
-			RoadCell:     {Image: texture("road"), Across: 3},
-			HeathCell:    {Image: texture("earth"), Across: 6},
-			FarmlandCell: {Image: texture("earth"), Across: 6},
-		}
-		for _, name := range woods {
-			paint[name] = painter.Detail{Image: texture("forest"), Across: 9}
-		}
-		snow := painter.Detail{Image: texture("snow"), Across: 6}
-		for _, name := range snowable() {
-			paint[snowyCell(name)] = snow
-		}
+		return photographed()
 	case GhibliLook:
-		paint = map[string]painter.Detail{
-			EarthCell:    {Image: paintedEarth(), Across: 6},
-			SandCell:     {Image: paintedSand(), Across: 6},
-			RockCell:     {Image: paintedRock(), Across: 6},
-			RoadCell:     {Image: paintedRoad(), Across: 3},
-			HeathCell:    {Image: paintedEarth(), Across: 6},
-			FarmlandCell: {Image: paintedEarth(), Across: 6},
-		}
-		for _, name := range woods {
-			paint[name] = painter.Detail{Image: paintedForest(), Across: 9}
-		}
-		snow := painter.Detail{Image: paintedSnow(), Across: 6}
-		for _, name := range snowable() {
-			paint[snowyCell(name)] = snow
-		}
-	default:
-		log.Fatalf("no look is named %q: natural or ghibli", look)
+		return gouache()
+	}
+	log.Fatalf("no look is named %q: natural or ghibli", look)
+	return nil
+}
+
+// photographed is the natural look's grounds, each in photographs of its own: a middle tier seen
+// from above and a close one round a ridden unit's feet: 30 tiles of painter.MaxDetails, each
+// some 2 MB of the GPU's memory.
+func photographed() map[string]painter.Detail {
+	road := painter.Detail{
+		Middle: tier(roadSide, "road-gravel"),
+		Close:  raised(stoneRelief, tier(closeSide, "road-stones")),
+	}
+	snow := painter.Detail{
+		Middle: tier(snowSide, "snow-field"),
+		Close:  raised(snowRelief, tier(closeSide, "snow-trodden")),
+	}
+	paint := map[string]painter.Detail{
+		EarthCell: {
+			Middle: mottled(groundMottle, tier(grassSide, "grass-meadow", "withered-grass")),
+			Close: raised(grassRelief,
+				tier(closeSide, "grass-ground", "grass-leafy", "grass-sparse")),
+		},
+		HeathCell: {
+			Middle: mottled(groundMottle, tier(heathSide, "heath-pebbles", "grass-ground")),
+			Close:  raised(grassRelief, tier(closeSide, "withered-grass", "heath-stones")),
+		},
+		FarmlandCell: {
+			Middle: mottled(groundMottle, tier(farmSide, "farmland-clover", "farmland-path")),
+			Close:  raised(clodsRelief, tier(closeSide, "farmland-earth", "farmland-tufts")),
+		},
+		LaurisilvaCell: {
+			Middle: tier(floorSide, "laurisilva-moss"),
+			Close: raised(litterRelief,
+				tier(closeSide, "laurisilva-leaves", "laurisilva-soil")),
+		},
+		WoodlandCell: {
+			Middle: tier(floorSide, "woodland-leaves"),
+			Close:  raised(litterRelief, tier(closeSide, "woodland-floor", "woodland-litter")),
+		},
+		PinewoodCell: {
+			Middle: tier(floorSide, "pinewood-ground"),
+			Close:  raised(litterRelief, tier(closeSide, "pinewood-needles", "pinewood-sand")),
+		},
+		RockCell: {
+			Middle: tier(rockSide, "rock-dark"),
+			Close:  raised(stoneRelief, tier(closeSide, "rock-basalt")),
+		},
+		SandCell: {
+			Middle: tier(sandSide, "sand-aerial"),
+			Close:  raised(sandRelief, tier(closeSide, "sand-pebbles")),
+		},
+		RoadCell:  road,
+		BuiltCell: road,
+	}
+	for _, name := range snowable() {
+		paint[snowyCell(name)] = snow
 	}
 	return paint
+}
+
+// tier is the photographs named laid side of a figure's metres across
+func tier(side float32, names ...string) painter.Tier {
+	t := painter.Tier{Side: scale.Figure(side)}
+	for _, name := range names {
+		t.Tiles = append(t.Tiles, painter.Tile{Image: texture(name)})
+	}
+	return t
+}
+
+// how much of its middle tiles' own colours a two-tiled ground keeps from afar, where each
+// tile's patches lie: the grass, the heath and the farmland a mosaic of drier and greener
+const groundMottle = 0.6
+
+// mottled is t keeping m of its tiles' own colours from afar
+func mottled(m float32, t painter.Tier) painter.Tier {
+	t.Mottle = m
+	return t
+}
+
+// raised is t in a relief of a figure's metres
+func raised(metres float32, t painter.Tier) painter.Tier {
+	t.Relief = scale.Figure(metres)
+	return t
+}
+
+// how much of their own colours the painted tiles keep
+const paintedMuted = 0.65
+
+// gouache is the Ghibli look's grounds, one tile painted here a ground, laid some cells across
+func gouache() map[string]painter.Detail {
+	detail := func(img image.Image, cells float32) painter.Detail {
+		return painter.Detail{Middle: painter.Tier{
+			Tiles: []painter.Tile{{Image: img, Muted: paintedMuted}},
+			Side:  cells * CellSize,
+		}}
+	}
+	earth := detail(paintedEarth(), 6)
+	rock := detail(paintedRock(), 6)
+	paint := map[string]painter.Detail{
+		EarthCell:    earth,
+		SandCell:     detail(paintedSand(), 6),
+		RockCell:     rock,
+		RoadCell:     detail(paintedRoad(), 3),
+		BuiltCell:    rock,
+		HeathCell:    earth,
+		FarmlandCell: earth,
+	}
+	forest := detail(paintedForest(), 9)
+	for _, name := range woods {
+		paint[name] = forest
+	}
+	snow := detail(paintedSnow(), 6)
+	for _, name := range snowable() {
+		paint[snowyCell(name)] = snow
+	}
+	return paint
+}
+
+// how much of the island's photograph its land takes, the rest its kinds' colours: the grass and
+// the fields less, to stay green under a rider's feet through the photograph's dry summer
+const (
+	photoShare = 0.9
+	grassShare = 0.6
+)
+
+// photograph is the island seen from above in the look named look, nil in the Ghibli one: clear
+// summer days of 2017 to 2025 put together (gramap's photo/photograph.py). Contains modified
+// Copernicus Sentinel data 2017-2025.
+func photograph(look string) image.Image {
+	if look != NaturalLook {
+		return nil
+	}
+	f, err := mapFile.Open("geography/photo.jpg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f.Close()
+	img, err := jpeg.Decode(f)
+	if err != nil {
+		log.Fatalf("geography/photo.jpg: %v", err)
+	}
+	return img
 }
 
 // shading is how the sun lights the relief in the look named look.
@@ -73,14 +215,14 @@ func shading(look string) painter.Shading {
 }
 
 func texture(name string) image.Image {
-	f, err := textures.Open("textures/" + name + ".png")
+	f, err := textures.Open("textures/" + name + ".jpg")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer f.Close()
-	img, err := png.Decode(f)
+	img, err := jpeg.Decode(f)
 	if err != nil {
-		log.Fatalf("textures/%s.png: %v", name, err)
+		log.Fatalf("textures/%s.jpg: %v", name, err)
 	}
 	return img
 }
