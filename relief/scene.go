@@ -25,8 +25,8 @@ var (
 var cellColors = map[string]color.RGBA{
 	WaterCell:      {R: 40, G: 90, B: 170, A: 255},
 	EarthCell:      {R: 110, G: 150, B: 75, A: 255},
-	SandCell:       {R: 215, G: 195, B: 140, A: 255},
-	RockCell:       {R: 130, G: 125, B: 120, A: 255},
+	SandCell:       {R: 84, G: 76, B: 64, A: 255},
+	RockCell:       {R: 90, G: 84, B: 78, A: 255},
 	BrookCell:      {R: 90, G: 145, B: 205, A: 255},
 	StreamCell:     {R: 90, G: 145, B: 205, A: 255},
 	RiverCell:      {R: 90, G: 145, B: 205, A: 255},
@@ -38,6 +38,13 @@ var cellColors = map[string]color.RGBA{
 	FarmlandCell:   {R: 142, G: 160, B: 82, A: 255},
 	BuiltCell:      {R: 158, G: 146, B: 124, A: 255},
 }
+
+// how steep, in degrees, the grass and the heath lie before they turn to the rock's colour from
+// afar: a mountain's flanks grey, its gentle slopes green
+const (
+	grassSteep = 30
+	heathSteep = 33
+)
 
 var (
 	deckColor    = color.RGBA{R: 115, G: 85, B: 55, A: 255}
@@ -67,20 +74,27 @@ func (m *mainScene) screen() *ui.Element {
 	d := details(a.look)
 	a.topography.
 		Style(WaterCell, painter.Style{Under: true, Shine: 0.9}).
-		Style(EarthCell, painter.Style{Spread: 0.3, Detail: d[EarthCell]}).
-		Style(SandCell, painter.Style{Spread: 0.35, Detail: d[SandCell]}).
-		Style(RockCell, painter.Style{Spread: 0.25, Detail: d[RockCell]}).
-		Style(LaurisilvaCell, painter.Style{Detail: d[LaurisilvaCell]}).
-		Style(WoodlandCell, painter.Style{Detail: d[WoodlandCell]}).
-		Style(PinewoodCell, painter.Style{Detail: d[PinewoodCell]}).
-		Style(HeathCell, painter.Style{Spread: 0.3, Detail: d[HeathCell]}).
-		Style(FarmlandCell, painter.Style{Spread: 0.3, Detail: d[FarmlandCell]}).
+		Style(EarthCell, painter.Style{Spread: 0.3, Detail: d[EarthCell],
+			Steep: cellColors[RockCell], SteepFrom: grassSteep, Photographed: grassShare}).
+		Style(SandCell, painter.Style{Spread: 0.35, Detail: d[SandCell],
+			Photographed: photoShare}).
+		Style(RockCell, painter.Style{Spread: 0.25, Detail: d[RockCell],
+			Photographed: photoShare}).
+		Style(LaurisilvaCell, painter.Style{Photographed: photoShare, Detail: d[LaurisilvaCell]}).
+		Style(WoodlandCell, painter.Style{Photographed: photoShare, Detail: d[WoodlandCell]}).
+		Style(PinewoodCell, painter.Style{Photographed: photoShare, Detail: d[PinewoodCell]}).
+		Style(HeathCell, painter.Style{Spread: 0.3, Detail: d[HeathCell],
+			Steep: cellColors[RockCell], SteepFrom: heathSteep, Photographed: photoShare}).
+		Style(FarmlandCell, painter.Style{Spread: 0.3, Detail: d[FarmlandCell],
+			Photographed: grassShare}).
 		Style(RoadCell, painter.Style{Detail: d[RoadCell]}).
-		Style(BuiltCell, painter.Style{Spread: 0.3, Detail: d[RockCell]}).
+		Style(BuiltCell, painter.Style{Spread: 0.3, Detail: d[BuiltCell],
+			Photographed: photoShare}).
 		Style(BrookCell, painter.Style{Shine: 0.9, Flow: 30, MixWith: WaterCell}).
 		Style(StreamCell, painter.Style{Shine: 0.9, Flow: 30, MixWith: WaterCell}).
 		Style(RiverCell, painter.Style{Shine: 0.9, Flow: 22, MixWith: WaterCell}).
 		WithShading(shading(a.look)).
+		WithPhotograph(photograph(a.look)).
 		WithSea(painter.Sea{
 			Clear:    scale.Units(1),
 			Shoal:    scale.Units(30),
@@ -89,6 +103,7 @@ func (m *mainScene) screen() *ui.Element {
 	for _, name := range snowable() {
 		s := a.topography.Read(0).StyleOf(name)
 		s.Detail = d[snowyCell(name)]
+		s.Photographed = 0
 		a.topography.Style(snowyCell(name), s)
 	}
 	a.topography.Style(IceCell, painter.Style{Under: true, Shine: 0.3})

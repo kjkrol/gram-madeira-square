@@ -93,10 +93,11 @@ var mapFile embed.FS
 // A cell is 100 m of Madeira; the figures on it are drawn 5 times bigger than life.
 var scale = world.Scale{Metres: 100.0 / CellSize, Figures: 5}
 
-// the pixels a figure's metre spans where L1 to L5 begin: the close scale from a crown of 5 m
-// 60 pixels across, L1 alone, within closeRing of the camera's eye, there the trees standing whole
-// whatever the frame budget; L2 from one of 15, L3 down to 10, L4, the sheet, under that
-var ladder = [lod.Levels - 1]float32{0, 12, 3, 2, 0.6, 0}
+// the pixels a figure's metre spans where L0 to L5 begin: the close scale's L0 from 50, the
+// ground under the eye of a camera riding a unit, behind it or inside; L1 from a crown of 5 m 60
+// pixels across, within closeRing of the camera's eye, there the trees standing whole whatever
+// the frame budget; L2 from one of 15, L3 down to 10, L4, the sheet, under that
+var ladder = [lod.Levels - 1]float32{50, 12, 3, 2, 0.6, 0}
 
 // how far from the camera's eye a sector is held at the close scale, metres: one to four
 // sectors of 1.6 km about the eye
